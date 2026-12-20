@@ -1,0 +1,202 @@
+/* Isolated listening helpers. Load after the main stylesheet. */
+.reader-listening-ui {
+  --rlu-border:var(--border,#86a9b5);
+  --rlu-orange:#ffca78;
+  --rlu-orange-border:#df8f26;
+  box-sizing:border-box;
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  width:100%;
+  height:100%;
+  gap:8px;
+  container-type:inline-size;
+}
+.reader-listening-ui * {box-sizing:border-box;}
+.reader-listening-ui button:focus-visible,
+.reader-listening-ui [data-slot]:focus-visible {outline:3px solid #8756aa;outline-offset:2px;}
+.reader-listening-ui .rlu-word-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+  gap:10px;
+}
+.reader-listening-ui .rlu-word-card {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  align-items:stretch;
+  min-width:0;
+  min-height:0;
+  padding:7px 9px;
+  border:2px solid var(--rlu-border);
+  border-radius:14px;
+  background:#fffdf7;
+  color:var(--ink,#173d49);
+  box-shadow:0 3px 0 #183b3c24;
+  overflow:visible;
+  text-align:center;
+  cursor:pointer;
+  gap:3px;
+  line-height:1.15;
+}
+.reader-listening-ui .rlu-word-label {
+  font-size:clamp(17px,1.55vw,23px);
+  font-weight:800;
+  overflow-wrap:anywhere;
+  align-self:start;
+}
+.reader-listening-ui .rlu-word-visual {display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;width:100%;height:100%;}
+.reader-listening-ui .rlu-word-visual>.picture {width:100%;height:100%;min-height:0;padding:1px;}
+.reader-listening-ui .rlu-word-visual img,
+.reader-listening-ui .rlu-word-visual svg {display:block;width:100%;height:100%;object-fit:contain;}
+.reader-listening-ui .rlu-word-mystery {
+  display:grid;
+  place-items:center;
+  width:min(80%,128px);
+  height:88%;
+  max-height:170px;
+  border:3px dashed #91a8b4;
+  border-radius:17px;
+  background:#edf4f6;
+  color:#567987;
+  font-size:clamp(44px,6.5vw,85px);
+  font-weight:800;
+}
+.reader-listening-ui .rlu-word-foot {display:flex;align-items:center;justify-content:center;gap:11px;min-height:25px;font-size:17px;}
+.reader-listening-ui .rlu-word-count {font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
+.reader-listening-ui .rlu-word-card.rlu-finished,
+.reader-listening-ui .rlu-word-card.rlu-finished:disabled {
+  opacity:1;
+  color:var(--ink,#173d49);
+  background:var(--rlu-orange);
+  border-color:var(--rlu-orange-border);
+  cursor:default;
+  transform:none;
+}
+.reader-listening-ui .rlu-no-picture {font-size:64px;color:#825215;}
+.reader-listening-ui .rlu-fill-bank {flex:0 0 auto;min-width:0;}
+.reader-listening-ui .rlu-fill-bank .tile-bank {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-content:center;
+  align-items:center;
+  min-height:40px;
+  padding:5px 7px;
+  gap:5px 7px;
+  margin:0;
+}
+.reader-listening-ui .rlu-fill-bank .tile {
+  flex:0 0 auto;
+  min-height:34px;
+  font-size:clamp(16px,1.28vw,19px);
+  line-height:1.1;
+  padding:5px 7px;
+  touch-action:none;
+}
+.reader-listening-ui .rlu-fill-grid {
+  display:grid;
+  grid-auto-flow:column;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(var(--rlu-fill-rows,6),minmax(0,1fr));
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+  gap:7px 12px;
+}
+.reader-listening-ui .rlu-fill-row {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  min-height:0;
+  padding:4px 7px;
+  gap:7px;
+  border:1px solid var(--rlu-border);
+  border-radius:10px;
+  background:#fffdf7;
+  font-size:clamp(16px,1.35vw,20px);
+  line-height:1.23;
+}
+.reader-listening-ui .rlu-fill-cue {display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto;gap:3px;min-width:63px;}
+.reader-listening-ui .rlu-fill-number {font-size:15px;font-weight:800;min-width:20px;font-variant-numeric:tabular-nums;}
+.reader-listening-ui .rlu-fill-headphone {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-width:36px;
+  width:36px;
+  min-height:36px;
+  height:36px;
+  padding:3px!important;
+  margin:0;
+  border-radius:8px;
+  font-size:18px!important;
+  line-height:1;
+  box-shadow:none;
+  flex:0 0 36px;
+}
+.reader-listening-ui .rlu-fill-sentence {display:block;flex:1 1 auto;min-width:0;overflow-wrap:normal;}
+.reader-listening-ui .rlu-fill-sentence>span {display:inline;}
+.reader-listening-ui .rlu-fill-sentence>.pad {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  vertical-align:middle;
+  min-width:86px;
+  max-width:100%;
+  min-height:35px;
+  padding:2px 5px;
+  margin:1px 2px;
+  line-height:1.1;
+}
+.reader-listening-ui .rlu-fill-sentence .pad .tile {
+  min-height:28px;
+  max-width:100%;
+  padding:3px 7px;
+  font-size:inherit;
+  line-height:1.1;
+  overflow-wrap:anywhere;
+}
+.reader-listening-ui .rlu-fill-sentence .pad .hint {font-size:13px;}
+.reader-listening-ui .rlu-fill-thumb {flex:0 0 47px;min-height:0;width:47px;height:100%;max-height:60px;}
+.reader-listening-ui .rlu-fill-thumb>.picture {width:100%;height:100%;}
+@container (max-width:800px) {
+  .reader-listening-ui .rlu-word-grid {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:8px;}
+  .reader-listening-ui .rlu-word-card {grid-template-columns:1fr 43%;grid-template-rows:minmax(0,1fr) auto;column-gap:6px;padding:6px 9px;}
+  .reader-listening-ui .rlu-word-label {grid-column:1;grid-row:1;align-self:center;font-size:20px;}
+  .reader-listening-ui .rlu-word-visual {grid-column:2;grid-row:1 / span 2;}
+  .reader-listening-ui .rlu-word-foot {grid-column:1;grid-row:2;min-height:21px;}
+  .reader-listening-ui .rlu-word-mystery {height:88%;width:85%;max-width:110px;font-size:54px;border-radius:13px;}
+  .reader-listening-ui .rlu-fill-thumb {display:none;}
+  .reader-listening-ui .rlu-fill-grid {gap:8px;}
+  .reader-listening-ui .rlu-fill-row {font-size:17px;padding:4px 5px;gap:4px;}
+  .reader-listening-ui .rlu-fill-cue {min-width:59px;gap:1px;}
+  .reader-listening-ui .rlu-fill-sentence>.pad {min-width:77px;margin:1px;}
+}
+@media (max-height:750px) and (min-width:851px) {
+  .reader-listening-ui {gap:6px;}
+  .reader-listening-ui .rlu-word-grid {gap:8px;}
+  .reader-listening-ui .rlu-fill-grid {gap:5px 10px;}
+  .reader-listening-ui .rlu-fill-row {padding:3px 5px;}
+  .reader-listening-ui .rlu-fill-bank .tile-bank {padding:4px 6px;min-height:37px;gap:4px 6px;}
+}
+/* A compact single bank row leaves room for two-line sentences and filled pads
+   on a landscape tablet, without reducing the sentence text or hiding support. */
+@container (min-width:801px) and (max-width:1100px) {
+  .reader-listening-ui .rlu-fill-bank .tile-bank {padding:4px;gap:4px;min-height:36px;}
+  .reader-listening-ui .rlu-fill-bank .tile {font-size:16px;min-height:30px;padding:4px;}
+  .reader-listening-ui .rlu-fill-grid {gap:5px 9px;}
+  .reader-listening-ui .rlu-fill-row {padding:3px 5px;gap:5px;}
+  .reader-listening-ui .rlu-fill-cue {min-width:57px;gap:2px;}
+  .reader-listening-ui .rlu-fill-headphone {width:32px;min-width:32px;height:32px;min-height:32px;flex-basis:32px;}
+  .reader-listening-ui .rlu-fill-sentence>.pad {min-height:32px;margin:0 1px;}
+  .reader-listening-ui .rlu-fill-sentence .pad .tile {min-height:26px;padding:3px 5px;}
+}
+@media (prefers-reduced-motion:reduce) {.reader-listening-ui * {transition:none!important;}}
+
+@media (min-width:851px){.reader-listening-ui .rlu-fill-bank .tile-bank{gap:4px;padding:4px 6px;min-height:38px}.reader-listening-ui .rlu-fill-bank .tile{font-size:16px;padding:4px 5px;min-height:32px}}
